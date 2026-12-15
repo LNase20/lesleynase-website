@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Rewrite | Lesley Nase</title>
-  <meta name="claude:search" content="Sign-up page for The Rewrite, a six-week small group for personal change. Shows a short sunrise lake film, six weekly dates and questions, the price, and a place for the payment button. Deep violet and gold." />
+  <meta name="claude:search" content="Sign-up page for The Rewrite, a six-week small group for personal change. Shows a short sunrise lake film, six weekly dates and questions, the price, and a waiting list form. Deep violet and gold." />
   <meta name="description" content="The Rewrite is a six-week small group with Lesley Nase, live on Monday evenings at 7 PM ET starting January 25, 2027. Find out what's still true for you, and rewrite the rest." />
   <meta property="og:title" content="The Rewrite: a six-week small group with Lesley Nase" />
   <meta property="og:description" content="Is that still true for you? Mondays at 7 PM ET, starting January 25, 2027." />
@@ -45,8 +45,12 @@
     .rw-take dd { margin: 0; color: var(--color-text); }
     @media (max-width: 640px) { .rw-take dl { grid-template-columns: minmax(0,1fr); gap: var(--space-3); } }
     .rw-join { max-width: 620px; text-align: center; }
-    .rw-join .amt { font-family: "Playfair Display", var(--font-serif); font-size: 4rem; line-height: 1; color: var(--color-primary); display: block; margin: var(--space-2) 0 .6rem; }
-    .rw-join .slot { border: 2px dashed var(--color-accent-dark); border-radius: 8px; padding: 1.1rem; margin: var(--space-3) 0; color: var(--color-text); }
+    .rw-join form { text-align: left; margin: var(--space-3) 0; }
+    .rw-join .field { margin-bottom: var(--space-2); }
+    .rw-join .field input { font-size: 1rem; min-height: 48px; }
+    .rw-join .small { font-size: .9rem; text-align: center; margin: .8rem 0 0; }
+    .rw-join .form-notice { text-align: left; }
+    .rw-join [hidden] { display: none; }
     .rw-join p { color: var(--color-text); }
     .rw-join .link-arrow { border-color: var(--color-accent); }
     @media (max-width: 800px) {
@@ -88,8 +92,8 @@
           <p>A six-week small group with Lesley Nase</p>
           <p class="ask">Is that still true for you?</p>
           <p>Find out what is. Then rewrite the rest.</p>
-          <p class="rw-facts">Mondays at 7 PM ET, live on Zoom<br />January 25 to March 1, 2027</p>
-          <a href="#join" class="btn btn-gold">Save my place</a>
+          <p class="rw-facts">Mondays at 7 PM ET, January 25 to March 1, 2027<br />Live on Zoom, 75 to 90 minutes, up to 16 people</p>
+          <a href="#join" class="btn btn-gold">Join the waiting list</a>
         </div>
         <figure class="rw-film">
           <video controls playsinline preload="metadata" poster="images/rewrite-poster.jpg" src="video/the-rewrite.mp4"></video>
@@ -155,13 +159,26 @@
 
     <section class="section" id="join">
       <div class="container rw-join">
-        <h2>Save your place</h2>
-        <span class="amt">$162</span>
-        <p>One payment for all six weeks. That's $27 a session.</p>
-        <!-- STRIPE: replace this box with
-             <p><a class="btn btn-gold" href="STRIPE-LINK">Save my place</a></p> -->
-        <div class="slot">Payment button goes here once the Stripe link is ready</div>
-        <p>Your Zoom link and welcome details will arrive by email before we begin.</p>
+        <h2>Join the waiting list</h2>
+        <p>Tell me where to write. I'll send you a note with one small practice to start with, and details on how to save your place when you're ready.</p>
+        <p id="join-note" class="form-notice" role="status"></p>
+        <form id="join-form" action="rewrite-signup.php" method="POST">
+          <div class="field">
+            <label for="rw-name">First name</label>
+            <input type="text" id="rw-name" name="name" autocomplete="given-name" maxlength="40" required />
+          </div>
+          <div class="field">
+            <label for="rw-email">Email</label>
+            <input type="email" id="rw-email" name="email" autocomplete="email" maxlength="190" required />
+          </div>
+          <div class="field hp-field" aria-hidden="true">
+            <label for="rw-website">Website</label>
+            <input type="text" id="rw-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Join the waiting list</button>
+          <p class="small">You'll get a few emails from me about The Rewrite. You can stop them any time.</p>
+        </form>
+        <p class="cost"><strong>$162 for all six weeks.</strong> Up to 16 places. Nothing to pay today.</p>
         <p>Not sure it's right for you? <a href="contact.html" class="link-arrow">Ask me first &rarr;</a></p>
       </div>
     </section>
@@ -222,5 +239,13 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search), n = document.getElementById('join-note'), f = document.getElementById('join-form');
+    function say(ok, text) { n.textContent = text; n.className = 'form-notice is-visible form-notice--' + (ok ? 'success' : 'error'); }
+    if (q.get('joined')) { say(true, "You're on the list. Look for a note from me in your inbox, and check your spam folder just in case."); f.hidden = true; }
+    if (q.get('problem')) { say(false, "That didn't go through. Please check your name and email and try again, or write to hello@lesleynase.com."); }
+  })();
+  </script>
 </body>
 </html>
