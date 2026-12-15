@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Rewrite | Lesley Nase</title>
+  <meta name="claude:search" content="Sign-up page for The Rewrite, a six-week small group for personal change. Shows a short sunrise lake film, six dates in four steps, the price, and a place for the payment button. Deep violet and gold." />
   <meta name="description" content="The Rewrite is a six-week small group with Lesley Nase, live on Monday evenings at 7 PM ET starting January 25, 2027. Find out what's still true for you, and rewrite the rest." />
   <meta property="og:title" content="The Rewrite: a six-week small group with Lesley Nase" />
   <meta property="og:description" content="Is that still true for you? Mondays at 7 PM ET, starting January 25, 2027." />
@@ -11,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
   <style>
     .rw h1, .rw h2, .rw h3 { font-family: "Playfair Display", var(--font-serif); }
     .rw .btn-gold { background: var(--color-accent); color: #1b1640; font-size: 1.05rem; min-height: 52px; }
@@ -35,6 +36,7 @@
     .rw-weeks ol { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; }
     .rw-weeks li { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid rgba(251,227,160,.28); align-items: baseline; }
     .rw-weeks time { font-family: "Playfair Display", var(--font-serif); font-style: italic; font-size: 1.5rem; color: #fbe3a0; }
+    .when time { display: block; line-height: 1.45; }
     .rw-weeks h3 { color: #fff; font-size: 1.35rem; margin-bottom: .25rem; }
     .rw-weeks li p { color: #e2daf2; margin: 0; }
     .rw-join { max-width: 620px; text-align: center; }
@@ -103,14 +105,12 @@
     <section class="section rw-weeks">
       <div class="container">
         <h2>Six Mondays together</h2>
-        <p class="sub">Each week builds on the one before, so plan to be there for the whole journey.</p>
+        <p class="sub">We meet as a small group, and each step builds on the one before.</p>
         <ol>
-          <li><time datetime="2027-01-25">Jan 25</time><div><h3>Where are you now?</h3><p>Name where you are, and what you want to be different.</p></div></li>
-          <li><time datetime="2027-02-01">Feb 1</time><div><h3>Whose story is it?</h3><p>What were people always telling you that may not be true for you right now?</p></div></li>
-          <li><time datetime="2027-02-08">Feb 8</time><div><h3>Who are you without the labels?</h3><p>Look at the roles and identities you hang on to, and where they keep you stuck.</p></div></li>
-          <li><time datetime="2027-02-15">Feb 15</time><div><h3>Mind, heart and gut</h3><p>Learn how each one speaks to you, and which one to listen to first.</p></div></li>
-          <li><time datetime="2027-02-22">Feb 22</time><div><h3>What will you let go?</h3><p>Loosen the old identity, and the fear that holds it in place.</p></div></li>
-          <li><time datetime="2027-03-01">Mar 1</time><div><h3>Your story, rewritten</h3><p>Take the next step and say your new story out loud.</p></div></li>
+          <li><div class="when"><time datetime="2027-01-25">Jan 25</time><time datetime="2027-02-01">Feb 1</time></div><div><h3>Self-reflection</h3><p>Where are you now? And what were people always telling you that may not be true for you right now?</p></div></li>
+          <li><div class="when"><time datetime="2027-02-08">Feb 8</time><time datetime="2027-02-15">Feb 15</time></div><div><h3>Observation through self-awareness</h3><p>Notice the labels you hang on to, and how your mind, heart and gut each speak to you.</p></div></li>
+          <li><div class="when"><time datetime="2027-02-22">Feb 22</time></div><div><h3>Clarity: a snapshot of your journey</h3><p>See where you've been, where you are, and what you're ready to let go.</p></div></li>
+          <li><div class="when"><time datetime="2027-03-01">Mar 1</time></div><div><h3>Aligned stillness</h3><p>Let it settle, and listen for what's true for you now.</p></div></li>
         </ol>
       </div>
     </section>
