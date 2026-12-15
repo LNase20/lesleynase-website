@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 const LESLEY = 'hello@lesleynase.com';
-const PAY_LINK = '';
+const PAY_LINK = 'https://buy.stripe.com/aFa8wO0Qng4n7Gj7Xe3oA0r';
 
 function back(string $status): void
 {
