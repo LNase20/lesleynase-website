@@ -39,6 +39,11 @@
     .rw-weeks .cap { display: block; margin-top: .45rem; font-size: .9rem; color: #fbe3a0; }
     .rw-weeks h3 { color: #fff; font-size: 1.35rem; margin-bottom: .25rem; }
     .rw-weeks li p { color: #e2daf2; margin: 0; }
+    .rw-take h2 { text-align: center; margin-bottom: var(--space-4); }
+    .rw-take dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-4) var(--space-5); max-width: 860px; margin: 0 auto; }
+    .rw-take dt { font-family: "Playfair Display", var(--font-serif); font-weight: 600; font-size: 1.35rem; color: var(--color-primary); margin-bottom: .3rem; }
+    .rw-take dd { margin: 0; color: var(--color-text); }
+    @media (max-width: 640px) { .rw-take dl { grid-template-columns: minmax(0,1fr); gap: var(--space-3); } }
     .rw-join { max-width: 620px; text-align: center; }
     .rw-join .amt { font-family: "Playfair Display", var(--font-serif); font-size: 4rem; line-height: 1; color: var(--color-primary); display: block; margin: var(--space-2) 0 .6rem; }
     .rw-join .slot { border: 2px dashed var(--color-accent-dark); border-radius: 8px; padding: 1.1rem; margin: var(--space-3) 0; color: var(--color-text); }
@@ -118,6 +123,18 @@
     </section>
 
     <section class="section">
+      <div class="container rw-take">
+        <h2>What you'll take with you</h2>
+        <dl>
+          <div><dt>Your own pattern page</dt><dd>A personal sheet for your numerology and birth chart. You fill it in as we go, and it's yours to keep.</dd></div>
+          <div><dt>One small practice a week</dt><dd>Something simple to try between Mondays, so what you discover becomes part of your days.</dd></div>
+          <div><dt>Time to be heard</dt><dd>You share, and the group listens. No fixing and no advice.</dd></div>
+          <div><dt>A private conversation with me</dt><dd>After our last Monday, we'll have a free 20-minute call about what opened up for you and what's next.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--alt">
       <div class="container meet-lesley">
         <img src="images/Lesley%20Nase%20tree%20headshot%202025.jpg?v=2" alt="Lesley Nase" class="meet-lesley-photo" />
         <div>
