@@ -108,6 +108,9 @@ With warmth,
 Lesley
 
 You're getting this because you joined the list at lesleynase.com. If you'd rather not hear from me, reply "no more" and I'll take you off.
+
+Moonspinners Enterprise LLC
+PO Box 126, Cambridge, VT 05444
 TXT;
 
 mail($email, "You're on the list for The Rewrite", str_replace("\r\n", "\n", $note), $headers(LESLEY), '-f' . LESLEY);
