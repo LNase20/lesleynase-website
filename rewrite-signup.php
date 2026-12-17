@@ -1,6 +1,6 @@
 <?php
 /**
- * Waiting list sign-ups from rewrite.html.
+ * Sign-ups from rewrite.html.
  * 1. Emails Lesley the person's name and address.
  * 2. Sends the person Lesley's first note.
  * 3. Keeps a copy of the list in a file above the public website folder.
@@ -73,20 +73,20 @@ $headers = static fn(string $replyTo): string => implode("\r\n", [
 
 $told = mail(
     LESLEY,
-    'New on The Rewrite waiting list',
+    'New sign-up for The Rewrite',
     "Name: {$name}\nEmail: {$email}\n\n" . ($saved ? "They're saved on your list too.\n" : "Please add them to your list by hand.\n"),
     $headers($email),
     '-f' . LESLEY
 );
 
 $place = PAY_LINK !== ''
-    ? "If you already know this is for you, you can save your place here:\n" . PAY_LINK . "\nIt's \$162 for all six weeks.\n\nIf you're still feeling into it, that's fine too. I'll write a few more times before we begin."
+    ? "If you already know this is for you, you can save your seat here:\n" . PAY_LINK . "\nIt's \$162 for all six weeks.\n\nIf you're still feeling into it, that's fine too. I'll write a few more times before we begin."
     : "I'll write again soon with how to save your place. It's \$162 for all six weeks, and there's nothing to decide today.";
 
 $note = <<<TXT
 Hi {$name},
 
-I'm so glad you're here. You're on the waiting list for The Rewrite.
+I'm so glad you're here. Thank you for signing up for The Rewrite. Seating is limited to 16 people, and your seat is saved once you pay.
 
 Here's one question to carry with you until we meet. It's one I ask myself:
 
@@ -107,12 +107,12 @@ Questions? Just reply. It comes straight to me.
 With warmth,
 Lesley
 
-You're getting this because you joined the list at lesleynase.com. If you'd rather not hear from me, reply "no more" and I'll take you off.
+You're getting this because you signed up at lesleynase.com. If you'd rather not hear from me, reply "no more" and I'll take you off.
 
 Moonspinners Enterprise LLC
 PO Box 126, Cambridge, VT 05444
 TXT;
 
-mail($email, "You're on the list for The Rewrite", str_replace("\r\n", "\n", $note), $headers(LESLEY), '-f' . LESLEY);
+mail($email, "Thank you for signing up for The Rewrite", str_replace("\r\n", "\n", $note), $headers(LESLEY), '-f' . LESLEY);
 
 back($told || $saved ? 'joined' : 'problem');

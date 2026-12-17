@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Rewrite | Lesley Nase</title>
-  <meta name="claude:search" content="Sign-up page for The Rewrite, a six-week small group for personal change. Shows a short sunrise lake film, six weekly dates and questions, the price, and a waiting list form. Deep violet and gold." />
+  <meta name="claude:search" content="Sign-up page for The Rewrite, a six-week small group for personal change. Shows a short sunrise lake film, six weekly dates and questions, the price, and a sign-up form for limited seats. Deep violet and gold." />
   <meta name="description" content="The Rewrite is a six-week small group with Lesley Nase, live on Monday evenings at 7 PM ET starting January 25, 2027. Find out what's still true for you, and rewrite the rest." />
   <meta property="og:title" content="The Rewrite: Six Weeks to Reclaim Your Own Story" />
   <meta property="og:description" content="Is that still true for you? Mondays at 7 PM ET, starting January 25, 2027." />
@@ -27,6 +27,7 @@
     .rw-facts { color: #fff; font-weight: 600; margin: var(--space-3) 0; line-height: 1.8; }
     .rw-hero .tag { color: #fff; font-size: 1.4rem; line-height: 1.3; max-width: none; margin-bottom: .3rem; }
     .rw-hero .rw-facts { max-width: none; }
+    .rw-hero .rw-seats { color: #e9c766; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.6rem; }
     .rw-film video { width: 100%; aspect-ratio: 9/16; display: block; border-radius: 18px; background: #171336; box-shadow: 0 24px 60px rgba(5,3,20,.6); }
     .rw-film figcaption { color: #f1ebfa; font-size: .9rem; text-align: center; margin-top: .7rem; }
     .rw-film { margin: 0; }
@@ -96,7 +97,8 @@
           <p class="ask">Is that still true for you?</p>
           <p>Find out what is. Then rewrite the rest.</p>
           <p class="rw-facts">Mondays at 7 PM ET, January 25 to March 1, 2027<br />Live on Zoom, 75 to 90 minutes, up to 16 people</p>
-          <a href="#join" class="btn btn-gold">Join the waiting list</a>
+          <p class="rw-seats">Limited seating</p>
+          <a href="#join" class="btn btn-gold">Sign up today</a>
         </div>
         <figure class="rw-film">
           <video controls playsinline preload="metadata" poster="images/rewrite-poster.jpg" src="video/the-rewrite.mp4"></video>
@@ -162,8 +164,8 @@
 
     <section class="section" id="join">
       <div class="container rw-join">
-        <h2>Join the waiting list</h2>
-        <p>Tell me where to write. I'll send you a note with one small practice to start with, and details on how to save your place when you're ready.</p>
+        <h2>Limited seating. Sign up today.</h2>
+        <p>Tell me where to write. I'll send you a note with one small practice to start with, and how to save your seat. Seats go to the first 16 people who save theirs.</p>
         <p id="join-note" class="form-notice" role="status"></p>
         <form id="join-form" action="rewrite-signup.php" method="POST">
           <div class="field">
@@ -178,10 +180,10 @@
             <label for="rw-website">Website</label>
             <input type="text" id="rw-website" name="website" tabindex="-1" autocomplete="off" />
           </div>
-          <button type="submit" class="btn btn-gold btn-block">Join the waiting list</button>
+          <button type="submit" class="btn btn-gold btn-block">Sign up today</button>
           <p class="small">You'll get a few emails from me about The Rewrite. You can stop them any time.</p>
         </form>
-        <p class="cost"><strong>$162 for all six weeks.</strong> Up to 16 places. Nothing to pay today.</p>
+        <p class="cost"><strong>$162 for all six weeks.</strong> Up to 16 seats. Nothing to pay today.</p>
         <p>Not sure it's right for you? <a href="contact.html" class="link-arrow">Ask me first &rarr;</a></p>
       </div>
     </section>
@@ -230,7 +232,6 @@
             </a>
           </div>
           <div class="footer-partner">
-            <a href="https://lnase.thefrequencyawakening.com" target="_blank" rel="noopener noreferrer">Partner: OlyLife</a>
           </div>
         </div>
       </div>
@@ -246,7 +247,7 @@
   (function () {
     var q = new URLSearchParams(location.search), n = document.getElementById('join-note'), f = document.getElementById('join-form');
     function say(ok, text) { n.textContent = text; n.className = 'form-notice is-visible form-notice--' + (ok ? 'success' : 'error'); }
-    if (q.get('joined')) { say(true, "You're on the list. Look for a note from me in your inbox, and check your spam folder just in case."); f.hidden = true; }
+    if (q.get('joined')) { say(true, "You're signed up. Look for a note from me in your inbox, and check your spam folder just in case."); f.hidden = true; }
     if (q.get('problem')) { say(false, "That didn't go through. Please check your name and email and try again, or write to hello@lesleynase.com."); }
   })();
   </script>
