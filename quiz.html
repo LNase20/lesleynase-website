@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is Your Pulse Telling You? | Lesley Nase</title>
+  <meta name="claude:search" content="A two-minute, eight-question reflection quiz about whether to stay, shift, or begin again. People choose an answer, enter an email, and see one of four results, each with its own small heartbeat drawing. Opens on a photo of book pages curled into a heart. Deep violet and gold." />
+  <meta name="description" content="Eight questions to help you hear whether to stay, shift, or begin again. About 2 minutes. No right answers." />
+  <meta property="og:title" content="What Is Your Pulse Telling You?" />
+  <meta property="og:description" content="Eight questions. About 2 minutes. No right answers." />
+  <meta property="og:image" content="https://lesleynase.com/images/quiz-heart.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <style>
+    .qz { background: #171336; color: #f1ebfa; overflow-x: clip; }
+    .qz { position: relative; }
+    .qz-photo { display: none; width: 100%; height: clamp(270px, 56vw, 430px); object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+    .is-start .qz-photo { display: block; }
+    .is-start .qz-line { display: none; }
+    .qz:not(.is-start) .qz-credit { display: none; }
+    #qz-start { container-type: inline-size; }
+    #qz-start h1 { white-space: nowrap; font-size: 2.2rem; font-size: min(7.2cqi, 2.9rem); }
+    .is-start .qz-in { padding-top: .6rem; padding-bottom: 1.4rem; min-height: 0; }
+    .qz p.qz-credit { font-size: .85rem; margin: 2.6rem 0 0; }
+    @media (min-width: 820px) {
+      .is-start .qz-photo { position: absolute; inset: 0 0 0 auto; width: 50%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
+      .is-start .qz-in { position: relative; max-width: 1120px; padding-top: 4rem; }
+      .is-start .qz-in > * { max-width: 50%; }
+    }
+    .qz h1, .qz h2, .qz h3 { font-family: "Playfair Display", var(--font-serif); color: #fbe3a0; }
+    .qz h1, .qz h2 { line-height: 1.15; }
+    .qz h1 { font-style: italic; font-weight: 500; font-size: clamp(2.3rem, 7vw, 3.6rem); margin: 0 0 1rem; }
+    .qz h2 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); margin: 0 0 1.4rem; }
+    .qz h2:focus { outline: none; }
+    .qz p { color: #f1ebfa; font-size: 1.1rem; }
+    .qz [hidden] { display: none; }
+    .qz-line { display: block; width: 210px; height: auto; background: #fff; border-radius: 10px; margin: 0 0 1.6rem; }
+    .qz-line path { fill: none; stroke: #4b3a9b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .qz-in { max-width: 660px; margin: 0 auto; padding: 2.2rem 20px 4rem; min-height: 560px; }
+    .qz .btn-gold { background: var(--color-accent); color: #1b1640; font-size: 1.05rem; min-height: 52px; border: 0; cursor: pointer; }
+    .qz .btn-gold:hover { background: #e6c75e; }
+    .qz button:focus-visible, .qz a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .qz-answers { display: grid; gap: .8rem; }
+    .qz-answers button { font: inherit; font-size: 1.08rem; line-height: 1.4; text-align: left; color: #fff; background: #2a2360; border: 1px solid #5a4f9c; border-radius: 12px; padding: 1rem 1.15rem; min-height: 56px; cursor: pointer; }
+    .qz-answers button:hover { background: #372e78; }
+    .qz-answers button[aria-pressed=true] { background: #fbe3a0; color: #1b1640; border-color: #fbe3a0; }
+    .qz-step { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: .6rem; color: #e2daf2; }
+    .qz-back { font: inherit; background: none; border: 0; color: #fbe3a0; min-height: 44px; padding: 0 .4rem 0 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .qz .field label { color: #f1ebfa; }
+    .qz .field { margin-bottom: 1rem; }
+    .qz .field input { font-size: 1rem; min-height: 50px; background: #fff; color: #1a1f2b; }
+    .qz .small { font-size: .95rem; color: #e2daf2; }
+    .qz form + .small { margin-top: 1.2rem; }
+    .qz + .site-footer { margin-top: 0; padding-top: 2.5rem; }
+    .qz-name { font-size: 1.15rem; color: #e2daf2; margin: 0 0 .3rem; }
+    .qz-try { background: #2a2360; border-radius: 14px; padding: 1.3rem 1.4rem; margin: 1.6rem 0; }
+    .qz-try h3 { font-size: 1.2rem; margin: 0 0 .3rem; }
+    .qz-try p { margin: 0 0 1.1rem; }
+    .qz-try p:last-child { margin: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .qz-line path { fill: none; stroke: #4b3a9b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      @keyframes qz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="brand">
+        <span class="brand-name">Lesley Nase</span>
+        <span class="brand-tagline">Where Intuition Meets Intention</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary nav-cta">Book a Consultation</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="qz is-start" id="qz">
+    <img class="qz-photo" src="images/quiz-heart.jpg" width="1400" height="1364" alt="The pages of an open book curled into the shape of a heart, with warm light behind them" />
+    <div class="qz-in">
+      <svg class="qz-line" id="qz-line" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 42.0L19.25 42.0L21.25 41.9L22.5 41.5L23.5 40.8L25.5 38.5L26.25 38.0L27 37.9L27.75 38.2L30 40.7L31 41.4L32.25 41.8L36.75 42.0L37.5 42.2L38 42.8L38.75 44.8L39 45.3L39.25 45.5L39.5 45.0L39.75 43.8L40 41.7L40.25 38.8L40.5 34.9L40.75 30.2L41.25 19.3L41.5 14.5L41.75 11.2L42 10.1L42.25 11.3L42.5 14.7L42.75 19.7L43.25 31.3L43.5 36.7L43.75 41.2L44 44.7L44.25 47.3L44.5 48.8L44.75 49.3L45 48.9L45.25 47.9L45.75 45.3L46 44.1L46.25 43.3L46.5 42.7L47 42.1L50.75 41.8L52.25 41.5L53.5 40.9L54.75 39.9L56.25 38.1L58 35.8L59 34.8L59.75 34.4L60.5 34.3L61.25 34.6L62.25 35.5L64.75 38.8L66 40.1L67.25 41.1L68.75 41.7L71.25 42.0L94.75 42.0L97 41.9L98.25 41.6L99.25 41.0L101.5 38.5L102.25 38.0L103 37.9L103.75 38.2L106 40.7L107 41.4L108.25 41.8L112.75 42.0L113.5 42.2L114 42.8L114.75 44.8L115 45.3L115.25 45.5L115.5 45.0L115.75 43.8L116 41.7L116.25 38.8L116.5 34.9L116.75 30.2L117.25 19.3L117.5 14.5L117.75 11.2L118 10.1L118.25 11.3L118.5 14.7L118.75 19.7L119.25 31.3L119.5 36.7L119.75 41.2L120 44.7L120.25 47.3L120.5 48.8L120.75 49.3L121 48.9L121.25 47.9L121.75 45.3L122 44.1L122.25 43.3L122.5 42.7L123 42.1L126.75 41.8L128.25 41.5L129.5 40.9L130.75 39.9L132.25 38.1L134 35.8L135 34.8L135.75 34.4L136.5 34.3L137.25 34.6L138.25 35.5L140.75 38.8L142 40.1L143.25 41.1L144.75 41.7L147.25 42.0L170.75 42.0L173 41.9L174.25 41.6L175.25 41.0L177.5 38.5L178.25 38.0L179 37.9L179.75 38.2L182 40.7L183 41.4L184.25 41.8L188.75 42.0L189.5 42.2L190 42.8L190.75 44.8L191 45.3L191.25 45.5L191.5 45.0L191.75 43.8L192 41.7L192.25 38.8L192.5 34.9L192.75 30.2L193.25 19.3L193.5 14.5L193.75 11.2L194 10.1L194.25 11.3L194.5 14.7L194.75 19.7L195.25 31.3L195.5 36.7L195.75 41.2L196 44.7L196.25 47.3L196.5 48.8L196.75 49.3L197 48.9L197.25 47.9L197.75 45.3L198 44.1L198.25 43.3L198.5 42.7L199 42.1L202.75 41.8L204.25 41.5L205.5 40.9L206.75 39.9L208.25 38.1L210 35.8L211 34.8L211.75 34.4L212.5 34.3L213.25 34.6L214.25 35.5L216.75 38.8L218 40.1L219.25 41.1L220.75 41.7L223.25 42.0L240 42.0" /></svg>
+      <section id="qz-start">
+        <h1>What is your pulse telling you?</h1>
+        <p>Eight questions to help you hear whether to stay, shift, or begin again.</p>
+        <p>Your body often knows before you do. Take one slow breath, put your hand on your heart, and choose the answer that feels true today. Not the one that sounds good.</p>
+        <p><strong>About 2 minutes. No right answers.</strong></p>
+        <button type="button" class="btn btn-gold" id="qz-begin">Begin</button>
+      </section>
+
+      <section id="qz-ask" hidden>
+        <div class="qz-step"><button type="button" class="qz-back" id="qz-back">Back</button><span id="qz-count"></span></div>
+        <h2 id="qz-q" tabindex="-1"></h2>
+        <div class="qz-answers" id="qz-answers"></div>
+      </section>
+
+      <section id="qz-mail" hidden>
+        <div class="qz-step"><button type="button" class="qz-back" id="qz-back2">Back</button></div>
+        <h2 id="qz-mail-h" tabindex="-1">Your result is ready</h2>
+        <p>Tell me where to send it. You'll see it here right away, and I'll email you a fuller version to keep.</p>
+        <form id="qz-form" action="quiz-signup.php" method="POST">
+          <div class="field"><label for="qz-first">First name</label><input type="text" id="qz-first" name="name" autocomplete="given-name" maxlength="40" required /></div>
+          <div class="field"><label for="qz-email">Email</label><input type="email" id="qz-email" name="email" autocomplete="email" maxlength="190" required /></div>
+          <div class="field hp-field" aria-hidden="true"><label for="qz-website">Website</label><input type="text" id="qz-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <button type="submit" class="btn btn-gold btn-block" id="qz-send">Show me my result</button>
+        </form>
+        <p class="small">I'll see your name, email and result, but not your answers. You'll also get occasional notes from me, and you can stop them any time.</p>
+      </section>
+
+      <section id="qz-result" hidden>
+        <p class="qz-name" id="qz-hello"></p>
+        <h1 id="qz-r-name" tabindex="-1"></h1>
+        <h2 id="qz-r-line"></h2>
+        <p id="qz-r-text"></p>
+        <div class="qz-try">
+          <h3>Try this week</h3><p id="qz-r-try"></p>
+          <h3>Your question</h3><p id="qz-r-ask"></p>
+        </div>
+        <p id="qz-r-care" hidden></p>
+        <p id="qz-r-next"></p>
+        <a class="btn btn-gold" id="qz-r-link"></a>
+        <p class="small" id="qz-sent" role="status" style="margin-top:1.6rem"></p>
+        <button type="button" class="qz-back" id="qz-again">Take it again</button>
+      </section>
+
+      <p class="small" style="margin-top:2.4rem">This quiz is for reflection. It isn't a medical or psychological test, and it can't tell you whether to leave a job.</p>
+      <p class="small qz-credit">Photograph by Mohammad Ebesh on Unsplash.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">Lesley Nase</span>
+          <p>Where Intuition Meets Intention — coaching, speaking, and retreats for entrepreneurs and leaders ready to reconnect with their authentic voice.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@lesleynase.com">hello@lesleynase.com</a></li>
+            <li>Vermont</li>
+          </ul>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/lesleynase/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/lesley-nase-819b4454/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="8" y1="11" x2="8" y2="16"></line><line x1="8" y1="8" x2="8" y2="8"></line><line x1="12" y1="11" x2="12" y2="16"></line><path d="M12 13c0-1.5 1-2 2-2s2 .5 2 2v3"></path></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61586528742696" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://www.tiktok.com/@moonspinner4" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V3.5a5.5 5.5 0 0 0 5 5.5"></path></svg>
+            </a>
+            <a href="https://x.com/home?lang=en" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"></path></svg>
+            </a>
+            <a href="https://www.youtube.com/@lesleynase1653" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"></rect><path d="M11 10l4 2-4 2z" fill="currentColor" stroke="none"></path></svg>
+            </a>
+          </div>
+          <div class="footer-partner">
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Lesley Nase. All rights reserved.</span>
+        <span>Site built with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+  (function () {
+    // Answers are listed A, B, C, D here and shown in a mixed order on the page.
+    var QUESTIONS = [
+      ["It's the evening before your work week begins. What do you feel?", ["Fine. There's something I'm looking forward to.", "Not much of anything.", "A knot in my stomach.", "Restless. I'm thinking about what I'd rather be doing."]],
+      ["What has your body been telling you lately?", ["I feel well, most days.", "I'm tired in a way that sleep doesn't quite fix.", "I'm tense, run down, or not sleeping well.", "I get a rush of energy when I imagine something new."]],
+      ["What would a close friend say about you right now?", ["\u201cYou seem like yourself.\u201d", "\u201cYou've gone quiet.\u201d", "\u201cI'm worried about you.\u201d", "\u201cYou keep talking about that idea. When will you do it?\u201d"]],
+      ["Someone you trust says, \u201cI'm not sure this is the right place for you.\u201d What's your first reaction?", ["\u201cI hear you, but it is.\u201d", "\u201cMaybe. I haven't thought about it in a long time.\u201d", "I want to cry, or I feel relieved.", "\u201cI know. I've known for a while.\u201d"]],
+      ["When did you last lose track of time because you loved what you were doing?", ["This week.", "I can't remember.", "I'm too worn out to love anything right now.", "Recently, but it had nothing to do with my work."]],
+      ["What keeps you where you are?", ["I want to be here.", "Habit. It's what I know.", "I feel I can't stop. Too much depends on me.", "Fear of what people will think, or of getting it wrong."]],
+      ["How much of the real you shows up in your work?", ["Most of me.", "The polite, pleasant part.", "Whatever is left.", "Not the part I'm most excited about."]],
+      ["Picture one year from now, with nothing changed. What do you feel?", ["Content.", "A little sad, and I'm not sure why.", "I can't do another year like this.", "Disappointed that I didn't try."]]
+    ];
+    var REWRITE = ["The Rewrite is six Monday evenings with me and a small group, starting January 25. We look at the story you've been living, and what's still true.", "See The Rewrite", "https://lesleynase.com/rewrite.html"];
+    var RESULTS = [
+      { key: "steady", name: "The Steady Pulse", line: "You're where you belong, for now.",
+        text: "Your work and your inner voice are in step. You don't need to change because everyone else is. Your part is to keep listening, so you'll notice if that shifts.",
+        week: "Write down three moments when you felt like yourself.", ask: "What do I want to protect?",
+        next: ["Come and listen with me. The Pulse is live on Tuesdays at noon ET.", "Watch The Pulse", "https://www.youtube.com/@lesleynase1653"],
+        path: "M0 42.0L19.25 42.0L21.25 41.9L22.5 41.5L23.5 40.8L25.5 38.5L26.25 38.0L27 37.9L27.75 38.2L30 40.7L31 41.4L32.25 41.8L36.75 42.0L37.5 42.2L38 42.8L38.75 44.8L39 45.3L39.25 45.5L39.5 45.0L39.75 43.8L40 41.7L40.25 38.8L40.5 34.9L40.75 30.2L41.25 19.3L41.5 14.5L41.75 11.2L42 10.1L42.25 11.3L42.5 14.7L42.75 19.7L43.25 31.3L43.5 36.7L43.75 41.2L44 44.7L44.25 47.3L44.5 48.8L44.75 49.3L45 48.9L45.25 47.9L45.75 45.3L46 44.1L46.25 43.3L46.5 42.7L47 42.1L50.75 41.8L52.25 41.5L53.5 40.9L54.75 39.9L56.25 38.1L58 35.8L59 34.8L59.75 34.4L60.5 34.3L61.25 34.6L62.25 35.5L64.75 38.8L66 40.1L67.25 41.1L68.75 41.7L71.25 42.0L94.75 42.0L97 41.9L98.25 41.6L99.25 41.0L101.5 38.5L102.25 38.0L103 37.9L103.75 38.2L106 40.7L107 41.4L108.25 41.8L112.75 42.0L113.5 42.2L114 42.8L114.75 44.8L115 45.3L115.25 45.5L115.5 45.0L115.75 43.8L116 41.7L116.25 38.8L116.5 34.9L116.75 30.2L117.25 19.3L117.5 14.5L117.75 11.2L118 10.1L118.25 11.3L118.5 14.7L118.75 19.7L119.25 31.3L119.5 36.7L119.75 41.2L120 44.7L120.25 47.3L120.5 48.8L120.75 49.3L121 48.9L121.25 47.9L121.75 45.3L122 44.1L122.25 43.3L122.5 42.7L123 42.1L126.75 41.8L128.25 41.5L129.5 40.9L130.75 39.9L132.25 38.1L134 35.8L135 34.8L135.75 34.4L136.5 34.3L137.25 34.6L138.25 35.5L140.75 38.8L142 40.1L143.25 41.1L144.75 41.7L147.25 42.0L170.75 42.0L173 41.9L174.25 41.6L175.25 41.0L177.5 38.5L178.25 38.0L179 37.9L179.75 38.2L182 40.7L183 41.4L184.25 41.8L188.75 42.0L189.5 42.2L190 42.8L190.75 44.8L191 45.3L191.25 45.5L191.5 45.0L191.75 43.8L192 41.7L192.25 38.8L192.5 34.9L192.75 30.2L193.25 19.3L193.5 14.5L193.75 11.2L194 10.1L194.25 11.3L194.5 14.7L194.75 19.7L195.25 31.3L195.5 36.7L195.75 41.2L196 44.7L196.25 47.3L196.5 48.8L196.75 49.3L197 48.9L197.25 47.9L197.75 45.3L198 44.1L198.25 43.3L198.5 42.7L199 42.1L202.75 41.8L204.25 41.5L205.5 40.9L206.75 39.9L208.25 38.1L210 35.8L211 34.8L211.75 34.4L212.5 34.3L213.25 34.6L214.25 35.5L216.75 38.8L218 40.1L219.25 41.1L220.75 41.7L223.25 42.0L240 42.0" },
+      { key: "quiet", name: "The Quiet Pulse", line: "Your light is on low.",
+        text: "Nothing may be terribly wrong. You may have been doing what's expected for so long that you stopped asking whether it's yours. That voice hasn't left you.",
+        week: "Once a day, ask, \u201cIs this still true for me?\u201d", ask: "When did I last feel lit up?", next: REWRITE,
+        path: "M0 42.0L19.5 42.0L21.75 41.9L23.25 41.5L25.75 40.3L26.75 40.1L27.75 40.2L30.25 41.5L31.75 41.9L37 42.0L37.75 42.2L38.25 42.6L39 43.6L39.25 43.6L39.5 43.4L39.75 42.8L40 41.9L40.25 40.5L40.5 38.7L40.75 36.5L41.25 31.4L41.5 29.1L41.75 27.6L42 27.0L42.25 27.6L42.5 29.2L42.75 31.6L43.25 37.0L43.5 39.5L43.75 41.6L44 43.3L44.25 44.5L44.5 45.2L44.75 45.4L45 45.2L46 43.0L46.5 42.3L47.25 42.0L51.25 41.9L53.25 41.6L55 40.9L58.25 39.0L59.5 38.5L60.75 38.4L62 38.8L65.25 40.8L67 41.5L69.25 41.9L95 42.0L97.5 41.9L99 41.6L101.75 40.3L102.75 40.1L103.75 40.2L106.25 41.5L107.75 41.9L113 42.0L113.75 42.2L114.25 42.6L115 43.6L115.25 43.6L115.5 43.4L115.75 42.8L116 41.9L116.25 40.5L116.5 38.7L116.75 36.5L117.25 31.4L117.5 29.1L117.75 27.6L118 27.0L118.25 27.6L118.5 29.2L118.75 31.6L119.25 37.0L119.5 39.5L119.75 41.6L120 43.3L120.25 44.5L120.5 45.2L120.75 45.4L121 45.2L122 43.0L122.5 42.3L123.25 42.0L127.25 41.9L129.25 41.6L131 40.9L134.25 39.0L135.5 38.5L136.75 38.4L138 38.8L141.25 40.8L143 41.5L145.25 41.9L171 42.0L173.5 41.9L175 41.6L177.75 40.3L178.75 40.1L179.75 40.2L182.25 41.5L183.75 41.9L189 42.0L189.75 42.2L190.25 42.6L191 43.6L191.25 43.6L191.5 43.4L191.75 42.8L192 41.9L192.25 40.5L192.5 38.7L192.75 36.5L193.25 31.4L193.5 29.1L193.75 27.6L194 27.0L194.25 27.6L194.5 29.2L194.75 31.6L195.25 37.0L195.5 39.5L195.75 41.6L196 43.3L196.25 44.5L196.5 45.2L196.75 45.4L197 45.2L198 43.0L198.5 42.3L199.25 42.0L203.25 41.9L205.25 41.6L207 40.9L210.25 39.0L211.5 38.5L212.75 38.4L214 38.8L217.25 40.8L219 41.5L221.25 41.9L240 42.0" },
+      { key: "racing", name: "The Racing Pulse", line: "Your body is asking for your attention.",
+        text: "You've been carrying a lot. This may not be the week for a big decision. Steadiness comes first, then clarity.",
+        week: "Hand on your heart. Breathe in for four and out for six, three times a day. Then choose one thing to put down.", ask: "What do I need before I decide anything?",
+        care: "If you've been unwell, very low, or not sleeping, please talk with your doctor or a counselor. You deserve that support. If you ever feel unsafe, reach out right away: in the US, call or text 988, or call your local emergency number.",
+        path: "M0 42.0L7 42.0L8 41.9L8.75 41.4L9.25 40.8L10.5 38.5L11 37.9L11.5 38.0L12 38.6L13 40.6L13.5 41.3L14.25 41.8L17 42.0L17.5 42.4L17.75 43.0L18.25 45.3L18.5 45.3L18.75 43.1L19 38.5L19.25 31.1L19.5 21.8L19.75 13.5L20 10.1L20.25 13.6L20.5 22.3L20.75 32.4L21 40.8L21.25 46.5L21.5 49.1L21.75 48.9L22 46.9L22.25 44.6L22.5 43.1L22.75 42.3L23.25 42.0L25 41.9L26 41.5L26.75 40.8L27.5 39.7L28.5 37.5L29.25 35.8L29.75 34.9L30.25 34.4L30.75 34.4L31.25 34.8L31.75 35.6L33.25 38.9L34 40.3L34.75 41.2L35.75 41.8L37.75 42.0L46.75 42.0L48 41.9L48.75 41.4L49.25 40.8L50.5 38.5L51 37.9L51.5 38.0L52 38.6L53 40.6L53.5 41.3L54.25 41.8L57 42.0L57.5 42.4L57.75 43.0L58.25 45.3L58.5 45.3L58.75 43.1L59 38.5L59.25 31.1L59.5 21.8L59.75 13.5L60 10.1L60.25 13.6L60.5 22.3L60.75 32.4L61 40.8L61.25 46.5L61.5 49.1L61.75 48.9L62 46.9L62.25 44.6L62.5 43.1L62.75 42.3L63.25 42.0L65 41.9L66 41.5L66.75 40.8L67.5 39.7L68.5 37.5L69.25 35.8L69.75 34.9L70.25 34.4L70.75 34.4L71.25 34.8L71.75 35.6L73.25 38.9L74 40.3L74.75 41.2L75.75 41.8L77.75 42.0L86.75 42.0L88 41.9L88.75 41.4L89.25 40.8L90.5 38.5L91 37.9L91.5 38.0L92 38.6L93 40.6L93.5 41.3L94.25 41.8L97 42.0L97.5 42.4L97.75 43.0L98.25 45.3L98.5 45.3L98.75 43.1L99 38.5L99.25 31.1L99.5 21.8L99.75 13.5L100 10.1L100.25 13.6L100.5 22.3L100.75 32.4L101 40.8L101.25 46.5L101.5 49.1L101.75 48.9L102 46.9L102.25 44.6L102.5 43.1L102.75 42.3L103.25 42.0L105 41.9L106 41.5L106.75 40.8L107.5 39.7L108.5 37.5L109.25 35.8L109.75 34.9L110.25 34.4L110.75 34.4L111.25 34.8L111.75 35.6L113.25 38.9L114 40.3L114.75 41.2L115.75 41.8L117.75 42.0L126.75 42.0L128 41.9L128.75 41.4L129.25 40.8L130.5 38.5L131 37.9L131.5 38.0L132 38.6L133 40.6L133.5 41.3L134.25 41.8L137 42.0L137.5 42.4L137.75 43.0L138.25 45.3L138.5 45.3L138.75 43.1L139 38.5L139.25 31.1L139.5 21.8L139.75 13.5L140 10.1L140.25 13.6L140.5 22.3L140.75 32.4L141 40.8L141.25 46.5L141.5 49.1L141.75 48.9L142 46.9L142.25 44.6L142.5 43.1L142.75 42.3L143.25 42.0L145 41.9L146 41.5L146.75 40.8L147.5 39.7L148.5 37.5L149.25 35.8L149.75 34.9L150.25 34.4L150.75 34.4L151.25 34.8L151.75 35.6L153.25 38.9L154 40.3L154.75 41.2L155.75 41.8L157.75 42.0L166.75 42.0L168 41.9L168.75 41.4L169.25 40.8L170.5 38.5L171 37.9L171.5 38.0L172 38.6L173 40.6L173.5 41.3L174.25 41.8L177 42.0L177.5 42.4L177.75 43.0L178.25 45.3L178.5 45.3L178.75 43.1L179 38.5L179.25 31.1L179.5 21.8L179.75 13.5L180 10.1L180.25 13.6L180.5 22.3L180.75 32.4L181 40.8L181.25 46.5L181.5 49.1L181.75 48.9L182 46.9L182.25 44.6L182.5 43.1L182.75 42.3L183.25 42.0L185 41.9L186 41.5L186.75 40.8L187.5 39.7L188.5 37.5L189.25 35.8L189.75 34.9L190.25 34.4L190.75 34.4L191.25 34.8L191.75 35.6L193.25 38.9L194 40.3L194.75 41.2L195.75 41.8L197.75 42.0L206.75 42.0L208 41.9L208.75 41.4L209.25 40.8L210.5 38.5L211 37.9L211.5 38.0L212 38.6L213 40.6L213.5 41.3L214.25 41.8L217 42.0L217.5 42.4L217.75 43.0L218.25 45.3L218.5 45.3L218.75 43.1L219 38.5L219.25 31.1L219.5 21.8L219.75 13.5L220 10.1L220.25 13.6L220.5 22.3L220.75 32.4L221 40.8L221.25 46.5L221.5 49.1L221.75 48.9L222 46.9L222.25 44.6L222.5 43.1L222.75 42.3L223.25 42.0L225 41.9L226 41.5L226.75 40.8L227.5 39.7L228.5 37.5L229.25 35.8L229.75 34.9L230.25 34.4L230.75 34.4L231.25 34.8L231.75 35.6L233.25 38.9L234 40.3L234.75 41.2L235.75 41.8L237.75 42.0L240 42.0" },
+      { key: "rising", name: "The Rising Pulse", line: "You already know.",
+        text: "Something in you is ready, and what's holding you may be an old story or someone else's voice. You don't have to leap. You do need to take one honest step.",
+        week: "Tell one person you trust what you want to begin.", ask: "Whose voice is telling me to wait?", next: REWRITE,
+        path: "M0 42.0L19.75 42.0L22 41.9L23.5 41.5L25.75 40.4L26.75 40.2L27.75 40.4L30.25 41.5L32 41.9L37 42.0L37.75 42.2L38.25 42.6L39 43.5L39.25 43.5L39.5 43.3L39.75 42.8L40 41.9L40.25 40.6L40.5 38.9L40.75 36.8L41.25 32.1L41.5 30.0L41.75 28.5L42 28.0L42.25 28.6L42.5 30.1L42.75 32.3L43.25 37.3L43.5 39.7L43.75 41.6L44 43.2L44.25 44.3L44.5 45.0L44.75 45.2L45 45.0L46 42.9L46.5 42.3L47.25 42.0L51.25 41.9L53.25 41.6L55 41.0L58.25 39.2L59.5 38.7L60.75 38.7L62 39.1L65.25 40.9L67 41.5L69.25 41.9L94.75 42.0L97.25 41.9L98.5 41.6L99.75 40.9L101.5 39.5L102.25 39.1L103 39.0L104 39.4L106 41.0L107.25 41.7L109 42.0L113 42.0L113.5 42.1L114 42.6L114.75 44.0L115 44.4L115.25 44.5L115.5 44.2L115.75 43.3L116 41.8L116.25 39.7L116.5 36.9L116.75 33.5L117.25 25.7L117.5 22.3L117.75 19.9L118 19.0L118.25 19.9L118.5 22.4L118.75 26.0L119.25 34.3L119.5 38.2L119.75 41.4L120 44.0L120.25 45.8L120.5 46.9L120.75 47.2L121 47.0L121.25 46.3L121.75 44.4L122 43.5L122.25 42.9L122.75 42.2L123.75 42.0L127 41.9L128.75 41.5L130.25 40.8L131.75 39.7L134 37.5L135 36.8L136 36.5L137 36.6L138 37.2L141 39.9L142.5 41.0L144 41.6L146.25 41.9L170.75 42.0L173 41.9L174.25 41.6L175.25 40.9L176.5 39.6L177.5 38.4L178.25 37.9L179 37.7L179.75 38.1L182 40.6L183 41.4L184.25 41.8L188.75 42.0L189.5 42.2L190 42.8L190.75 44.9L191 45.4L191.25 45.6L191.5 45.1L191.75 43.9L192 41.7L192.25 38.7L192.5 34.7L192.75 29.8L193.25 18.6L193.5 13.7L193.75 10.3L194 9.1L194.25 10.3L194.5 13.9L194.75 19.1L195.25 31.0L195.5 36.5L195.75 41.1L196 44.8L196.25 47.4L196.5 49.0L196.75 49.5L197 49.1L197.25 48.1L197.75 45.4L198 44.2L198.25 43.3L198.5 42.7L199 42.2L202.75 41.8L204.25 41.5L205.5 40.9L206.75 39.8L208.25 38.0L210 35.6L211 34.6L211.75 34.2L212.5 34.1L213.25 34.4L214.25 35.3L216.75 38.7L218 40.1L219.25 41.0L220.75 41.6L223.25 42.0L240 42.0" }
+    ];
+
+    function $(id) { return document.getElementById(id); }
+    var picks = [], at = 0, order, views = ["qz-start", "qz-ask", "qz-mail", "qz-result"];
+    function show(id, focus) {
+      views.forEach(function (v) { $(v).hidden = v !== id; });
+      if (focus) $(focus).focus({ preventScroll: true });
+      $("qz").classList.toggle("is-start", id === "qz-start");
+      if ($("qz").getBoundingClientRect().top < 0) $("qz").scrollIntoView();
+    }
+    function draw(d) { var p = $("qz-line").firstElementChild, n = p.cloneNode(); n.setAttribute("d", d); p.replaceWith(n); }
+    function mix() {
+      order = QUESTIONS.map(function () {
+        var a = [0, 1, 2, 3];
+        for (var i = 3; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      });
+    }
+    function ask() {
+      $("qz-count").textContent = "Question " + (at + 1) + " of " + QUESTIONS.length;
+      $("qz-q").textContent = QUESTIONS[at][0];
+      $("qz-answers").replaceChildren.apply($("qz-answers"), order[at].map(function (n) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = QUESTIONS[at][1][n];
+        b.setAttribute("aria-pressed", String(picks[at] === n));
+        b.onclick = function () {
+          picks[at] = n;
+          if (at < QUESTIONS.length - 1) { at++; ask(); } else show("qz-mail", "qz-mail-h");
+        };
+        return b;
+      }));
+      show("qz-ask", "qz-q");
+    }
+    // Most chosen wins. In a tie, the latest question answered with one of the tied results decides, starting at question 8.
+    function score(p) {
+      var c = [0, 0, 0, 0]; p.forEach(function (n) { c[n]++; });
+      var top = Math.max.apply(null, c);
+      for (var i = p.length - 1; i >= 0; i--) if (c[p[i]] === top) return p[i];
+    }
+    function result(r, name) {
+      $("qz-hello").textContent = name + ", today you have";
+      $("qz-r-name").textContent = r.name; $("qz-r-line").textContent = r.line; $("qz-r-text").textContent = r.text;
+      $("qz-r-try").textContent = r.week; $("qz-r-ask").textContent = r.ask;
+      $("qz-r-care").textContent = r.care || ""; $("qz-r-care").hidden = !r.care;
+      $("qz-r-next").hidden = $("qz-r-link").hidden = !r.next;
+      if (r.next) { $("qz-r-next").textContent = r.next[0]; $("qz-r-link").textContent = r.next[1]; $("qz-r-link").href = r.next[2]; }
+      draw(r.path); show("qz-result", "qz-r-name");
+    }
+    $("qz-begin").onclick = function () { at = 0; picks = []; mix(); ask(); };
+    $("qz-back").onclick = function () { if (at) { at--; ask(); } else show("qz-start"); };
+    $("qz-back2").onclick = function () { ask(); };
+    $("qz-again").onclick = function () { draw(RESULTS[0].path); show("qz-start"); };
+    $("qz-form").onsubmit = function (e) {
+      e.preventDefault();
+      var r = RESULTS[score(picks)], data = new FormData(this), sent = $("qz-sent");
+      data.append("result", r.key);
+      sent.textContent = "Sending your email...";
+      result(r, $("qz-first").value.trim());
+      fetch("quiz-signup.php", { method: "POST", body: data })
+        .then(function (a) { if (!a.ok) throw 0; sent.textContent = "Your fuller result is on its way. If you don't see it, check your spam folder."; })
+        .catch(function () { sent.textContent = "Your email didn't go through. Write to hello@lesleynase.com and I'll send it to you."; });
+    };
+  })();
+  </script>
+</body>
+</html>
