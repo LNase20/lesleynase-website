@@ -36,7 +36,7 @@
     .qz h2:focus { outline: none; }
     .qz p { color: #f1ebfa; font-size: 1.1rem; }
     .qz [hidden] { display: none; }
-    .qz-line { display: block; width: 210px; height: auto; background: #fff; border-radius: 10px; margin: 0 0 1.6rem; }
+    .qz-line { display: block; width: 210px; height: auto; background: #fff; border-radius: 10px; margin: 0 auto 1.6rem; }
     .qz-line path { fill: none; stroke: #4b3a9b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .qz-in { max-width: 660px; margin: 0 auto; padding: 2.2rem 20px 4rem; min-height: 560px; }
     .qz .btn-gold { background: var(--color-accent); color: #1b1640; font-size: 1.05rem; min-height: 52px; border: 0; cursor: pointer; }
@@ -209,7 +209,7 @@
     var RESULTS = [
       { key: "steady", name: "The Steady Pulse", line: "You're where you belong, for now.",
         text: "Your work and your inner voice are in step. You don't need to change because everyone else is. Your part is to keep listening, so you'll notice if that shifts.",
-        week: "Write down three moments when you felt like yourself.", ask: "What do I want to protect?",
+        week: "Write down three moments when you felt like yourself.", ask: "Do I truly belong here, or am I protecting myself from change?",
         next: ["Come and listen with me. The Pulse is live on Tuesdays at noon ET.", "Watch The Pulse", "https://www.youtube.com/@lesleynase1653"],
         path: "M0 42.0L19.25 42.0L21.25 41.9L22.5 41.5L23.5 40.8L25.5 38.5L26.25 38.0L27 37.9L27.75 38.2L30 40.7L31 41.4L32.25 41.8L36.75 42.0L37.5 42.2L38 42.8L38.75 44.8L39 45.3L39.25 45.5L39.5 45.0L39.75 43.8L40 41.7L40.25 38.8L40.5 34.9L40.75 30.2L41.25 19.3L41.5 14.5L41.75 11.2L42 10.1L42.25 11.3L42.5 14.7L42.75 19.7L43.25 31.3L43.5 36.7L43.75 41.2L44 44.7L44.25 47.3L44.5 48.8L44.75 49.3L45 48.9L45.25 47.9L45.75 45.3L46 44.1L46.25 43.3L46.5 42.7L47 42.1L50.75 41.8L52.25 41.5L53.5 40.9L54.75 39.9L56.25 38.1L58 35.8L59 34.8L59.75 34.4L60.5 34.3L61.25 34.6L62.25 35.5L64.75 38.8L66 40.1L67.25 41.1L68.75 41.7L71.25 42.0L94.75 42.0L97 41.9L98.25 41.6L99.25 41.0L101.5 38.5L102.25 38.0L103 37.9L103.75 38.2L106 40.7L107 41.4L108.25 41.8L112.75 42.0L113.5 42.2L114 42.8L114.75 44.8L115 45.3L115.25 45.5L115.5 45.0L115.75 43.8L116 41.7L116.25 38.8L116.5 34.9L116.75 30.2L117.25 19.3L117.5 14.5L117.75 11.2L118 10.1L118.25 11.3L118.5 14.7L118.75 19.7L119.25 31.3L119.5 36.7L119.75 41.2L120 44.7L120.25 47.3L120.5 48.8L120.75 49.3L121 48.9L121.25 47.9L121.75 45.3L122 44.1L122.25 43.3L122.5 42.7L123 42.1L126.75 41.8L128.25 41.5L129.5 40.9L130.75 39.9L132.25 38.1L134 35.8L135 34.8L135.75 34.4L136.5 34.3L137.25 34.6L138.25 35.5L140.75 38.8L142 40.1L143.25 41.1L144.75 41.7L147.25 42.0L170.75 42.0L173 41.9L174.25 41.6L175.25 41.0L177.5 38.5L178.25 38.0L179 37.9L179.75 38.2L182 40.7L183 41.4L184.25 41.8L188.75 42.0L189.5 42.2L190 42.8L190.75 44.8L191 45.3L191.25 45.5L191.5 45.0L191.75 43.8L192 41.7L192.25 38.8L192.5 34.9L192.75 30.2L193.25 19.3L193.5 14.5L193.75 11.2L194 10.1L194.25 11.3L194.5 14.7L194.75 19.7L195.25 31.3L195.5 36.7L195.75 41.2L196 44.7L196.25 47.3L196.5 48.8L196.75 49.3L197 48.9L197.25 47.9L197.75 45.3L198 44.1L198.25 43.3L198.5 42.7L199 42.1L202.75 41.8L204.25 41.5L205.5 40.9L206.75 39.9L208.25 38.1L210 35.8L211 34.8L211.75 34.4L212.5 34.3L213.25 34.6L214.25 35.5L216.75 38.8L218 40.1L219.25 41.1L220.75 41.7L223.25 42.0L240 42.0" },
       { key: "quiet", name: "The Quiet Pulse", line: "Your light is on low.",
@@ -237,9 +237,14 @@
     }
     function draw(d) { var p = $("qz-line").firstElementChild, n = p.cloneNode(); n.setAttribute("d", d); p.replaceWith(n); }
     function mix() {
+      // Mixed each time, and no kind of answer sits in the same spot two questions in a row.
+      var last = [];
       order = QUESTIONS.map(function () {
         var a = [0, 1, 2, 3];
-        for (var i = 3; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+        do {
+          for (var i = 3; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+        } while (a.some(function (n, k) { return n === last[k]; }));
+        last = a;
         return a;
       });
     }

@@ -36,7 +36,7 @@ Your part is to keep listening, so you'll notice if that shifts.
 
 Try this week: write down three moments when you felt like yourself. Where were you? Who were you with? What does that tell you?
 
-Your question: What do I want to protect?
+Your question: Do I truly belong here, or am I protecting myself from change?
 
 Come and listen with me. The Pulse is live on Tuesdays at noon ET:
 https://www.youtube.com/@lesleynase1653
