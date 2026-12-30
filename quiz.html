@@ -49,6 +49,8 @@
     .qz-step { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: .6rem; color: #e2daf2; }
     .qz-back { font: inherit; background: none; border: 0; color: #fbe3a0; min-height: 44px; padding: 0 .4rem 0 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
     .qz .field label { color: #f1ebfa; }
+    .qz-notes { display: flex; gap: .8rem; align-items: flex-start; color: #f1ebfa; line-height: 1.45; padding: .5rem 0 1.3rem; cursor: pointer; }
+    .qz-notes input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #fbe3a0; }
     .qz .field { margin-bottom: 1rem; }
     .qz .field input { font-size: 1rem; min-height: 50px; background: #fff; color: #1a1f2b; }
     .qz .small { font-size: .95rem; color: #e2daf2; }
@@ -112,9 +114,10 @@
           <div class="field"><label for="qz-first">First name</label><input type="text" id="qz-first" name="name" autocomplete="given-name" maxlength="40" required /></div>
           <div class="field"><label for="qz-email">Email</label><input type="email" id="qz-email" name="email" autocomplete="email" maxlength="190" required /></div>
           <div class="field hp-field" aria-hidden="true"><label for="qz-website">Website</label><input type="text" id="qz-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <label class="qz-notes" for="qz-notes"><input type="checkbox" id="qz-notes" name="notes" value="yes" /> <span>Yes, send me Lesley's occasional notes too. I can stop them any time.</span></label>
           <button type="submit" class="btn btn-gold btn-block" id="qz-send">Show me my result</button>
         </form>
-        <p class="small">I'll see your name, email and result, but not your answers. You'll also get occasional notes from me, and you can stop them any time.</p>
+        <p class="small">You'll get your result either way. I'll see your name, email and result, but not your answers.</p>
       </section>
 
       <section id="qz-result" hidden>
