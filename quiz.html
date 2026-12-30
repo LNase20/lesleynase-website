@@ -36,8 +36,8 @@
     .qz h2:focus { outline: none; }
     .qz p { color: #f1ebfa; font-size: 1.1rem; }
     .qz [hidden] { display: none; }
-    .qz-line { display: block; width: 210px; height: auto; background: #fff; border-radius: 10px; margin: 0 auto 1.6rem; }
-    .qz-line path { fill: none; stroke: #4b3a9b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .qz-line { display: block; width: 210px; height: auto; background: #2a2360; border: 1px solid #5a4f9c; border-radius: 12px; margin: 0 auto 1.6rem; }
+    .qz-line path { fill: none; stroke: #fbe3a0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .qz-in { max-width: 660px; margin: 0 auto; padding: 2.2rem 20px 4rem; min-height: 560px; }
     .qz .btn-gold { background: var(--color-accent); color: #1b1640; font-size: 1.05rem; min-height: 52px; border: 0; cursor: pointer; }
     .qz .btn-gold:hover { background: #e6c75e; }
@@ -60,7 +60,7 @@
     .qz-try p { margin: 0 0 1.1rem; }
     .qz-try p:last-child { margin: 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .qz-line path { fill: none; stroke: #4b3a9b; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .qz-line path { stroke-dasharray: 1; animation: qz-draw 2.4s ease-out both; }
       @keyframes qz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     }
   </style>
